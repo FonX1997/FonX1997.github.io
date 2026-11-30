@@ -8,6 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
 PAPER_COUNT = len(PAPERS)
+SCI_PAPER_COUNT = 20
+PUBLICATION_SUMMARY_EN = f'{SCI_PAPER_COUNT} SCI-indexed journal articles published or accepted.'
+PUBLICATION_SUMMARY_ZH = f'已发表及接收 SCI 期刊论文 {SCI_PAPER_COUNT} 篇。'
 seal_data = base64.b64encode((ROOT/'assets/beihang-seal.jpg').read_bytes()).decode('ascii')
 (ROOT/'assets/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 451"><title>Beihang University</title><image width="451" height="451" href="data:image/jpeg;base64,'+seal_data+'"/></svg>\n')
 
@@ -142,12 +145,13 @@ INTRO_ZH = '''我现任<strong>北京航空航天大学杭州创新研究院助�
 FOCUS_EN = '''My research connects <strong>artificial intelligence and intelligent control</strong> with <strong>atomic spin inertial sensing and quantum precision measurement</strong>. I develop physics-informed learning, reinforcement learning, adaptive dynamic programming, and digital-twin parallel control for system modeling, state estimation, and multiphysics disturbance compensation.'''
 FOCUS_ZH = '''我的研究围绕<strong>人工智能与智能控制算法</strong>及其在<strong>原子自旋惯性测量、量子精密测量</strong>中的应用展开，重点研究物理约束深度学习、强化学习、自适应动态规划与数字孪生平行控制，开展系统建模、状态估计及多物理场耦合扰动补偿。'''
 
-about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p>',f'<p>{INTRO_ZH}</p><p>{FOCUS_ZH}</p>',True)
+about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{PUBLICATION_SUMMARY_EN}</p>',
+           f'<p>{INTRO_ZH}</p><p>{FOCUS_ZH}</p><p>{PUBLICATION_SUMMARY_ZH}</p>',True)
 home = section('About me','学术简介',about,id='about',level=1)
 home_directions = '<ul class="home-directions">'+''.join('<li>'+bi(en,zh)+'</li>' for en,zh in [('AI & intelligent control','人工智能与智能控制'),('Atomic spin inertial sensing','原子自旋惯性测量'),('Quantum precision measurement','量子精密测量')])+'</ul>'
 home += section('Research areas','研究方向',home_directions,id='research-areas')
 selected = ''.join(publication(p) for p in PAPERS if p['selected'])
-home += section('Selected publications','代表性论文',selected, extra=link('publications.html',bi(f'All {PAPER_COUNT} papers →',f'全部 {PAPER_COUNT} 篇 →')))
+home += section('Selected publications','代表性论文',selected, extra=link('publications.html',bi('Publication list →','查看论文列表 →')))
 
 education = '''<ol class="timeline">
 <li><span class="timeline-date">2026 — '''+bi('present','至今')+'''</span><div><h3>'''+bi('Beihang University Hangzhou Innovation Institute','北京航空航天大学杭州创新研究院')+'''</h3><p>'''+bi('Assistant Research Fellow · Postdoctoral Researcher','助理研究员（博士后）')+'''</p></div></li>
@@ -204,7 +208,9 @@ research += section('Research projects','科研项目',project_html,id='projects
 (ROOT/'research.html').write_text(shell('research',research))
 
 pubpage = '<p class="eyebrow">'+bi('PUBLICATIONS','学术论文')+'</p><h1>'+bi('Research publications','主要论著')+'</h1>'
-pubpage += '<p class="page-intro">'+bi(f'{PAPER_COUNT} first- or corresponding-author journal articles.',f'第一／通讯作者期刊论文 {PAPER_COUNT} 篇。')+'</p>'
+pubpage += '<p class="page-intro">'+bi(
+    f'{PUBLICATION_SUMMARY_EN} This page lists {PAPER_COUNT} first- or corresponding-author journal articles.',
+    f'{PUBLICATION_SUMMARY_ZH} 本页列出第一／通讯作者期刊论文 {PAPER_COUNT} 篇。')+'</p>'
 pubpage += '<div class="publication-summary"><span>'+bi('3 CAS Tier 1 Top papers','中科院一区 Top 论文 3 篇')+'</span><span>'+bi('1 ESI Highly Cited Paper','ESI 高被引论文 1 篇')+'</span></div>'
 pubpage += '<div class="publication-toolbar"><label class="search-label"><span class="visually-hidden">'+bi('Search publications','检索论文')+'</span><input type="search" id="publication-search" placeholder="Search papers, journals, or topics…" autocomplete="off"></label><label><span class="visually-hidden">'+bi('Publication year','发表年份')+'</span><select id="publication-year"><option value="all">All years / 全部年份</option>'+''.join(f'<option value="{year}">{year}</option>' for year in sorted({p['year'] for p in PAPERS},reverse=True))+'</select></label></div>'
 pubpage += f'<div class="publication-list-info"><span id="publication-count" role="status">{PAPER_COUNT} papers</span>'+link('assets/bibtex/Feng-Li-publications.bib',bi('Download all BibTeX ↓','下载全部 BibTeX ↓'),download='Feng-Li-publications.bib')+'</div>'
