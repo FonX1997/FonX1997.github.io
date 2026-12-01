@@ -16,6 +16,7 @@ SPECS = [
     ('fr', 'Fundamental Research', 'Stochastic Spin Modeling and ANEU-TCN for Directional Magnetic Noise Estimation in Atomic Comagnetometers', '10.1016/j.fmre.2026.05.018', 'first', ['learning', 'quantum'], True),
     ('asc', 'Applied Soft Computing', 'Basis-Adaptive Spectral Optimization via Learnable Graph Fourier Bases', '10.1016/j.asoc.2026.116607', 'first', ['learning'], False),
     ('tim', 'IEEE Transactions on Instrumentation and Measurement', 'Magnetic Field Compensation Control for Spin-Exchange Relaxation-Free Comagnetometer Using Reinforcement Learning', None, 'first', ['learning', 'control', 'quantum'], False),
+    ('isa', 'ISA Transactions', 'PIRR-LADRC: Physics-Informed Residual-Rate Learning-Enhanced Linear Active Disturbance Rejection Control', None, 'corresponding', ['learning', 'control'], False),
     ('measurement', 'Measurement', 'Spin-Decoupling Calibration Method for Coil Constants in Optically Pumped Comagnetometers', '10.1016/j.measurement.2025.118819', 'first', ['quantum'], False),
     ('nld', 'Nonlinear Dynamics', 'Heating Temperature Control and Driving Voltage Nonlinear Feedback of LCVR for Stabilizing Laser Power in Atomic Spin Gyroscopes', None, 'first', ['control', 'quantum'], False),
     ('cep', 'Control Engineering Practice', 'Exponential Decay Adaptive Robust Control for Electron Spin Magnetization in Atomic Spin Gyroscopes', '10.1016/j.conengprac.2025.106405', 'first', ['control', 'quantum'], False),
@@ -25,6 +26,7 @@ SPECS = [
     ('mst', 'Measurement Science and Technology', 'Physics-Informed Neural-Network Calibration of Pump–Probe Nonorthogonality in SERF Co-Magnetometers', '10.1088/1361-6501/ae9330', 'corresponding', ['learning', 'quantum'], False),
 ]
 AUTHOR_OVERRIDES = {
+    'isa': [('Jiaxin', 'Liu'), ('Zhuo', 'Wang'), ('Feng', 'Li'), ('Qi', 'Zheng'), ('Xusheng', 'Lei')],
     'scis': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Fei-Yue', 'Wang'), ('Ruigang', 'Wang'), ('Yonglin', 'Tian'), ('Haoying', 'Pang'), ('Jiahang', 'Li'), ('Qinglai', 'Wei'), ('Derong', 'Liu')],
     'fr': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Haoying', 'Pang'), ('Jiahang', 'Li'), ('Xinxiu', 'Zhou'), ('Xusheng', 'Lei'), ('Ruigang', 'Wang'), ('Wei', 'Quan')],
     'tsmcs': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Derong', 'Liu'), ('Kai', 'Wei'), ('Shan', 'Xue'), ('Ruigang', 'Wang'), ('Xinxiu', 'Zhou'), ('Haoying', 'Pang'), ('Qi', 'Zheng'), ('Jiahang', 'Li'), ('Xusheng', 'Lei'), ('Wei', 'Quan')],
@@ -69,6 +71,8 @@ def collect(spec):
         paper['source'] = 'https://api.crossref.org/works/' + metadata['DOI']
     if key in AUTHOR_OVERRIDES:
         paper['authors'] = [{'given': given, 'family': family} for given, family in AUTHOR_OVERRIDES[key]]
+    if key == 'isa' and paper['accepted']:
+        paper['acceptedDate'] = '2026-12-01'
     if not paper.get('authors'):
         raw = line.split(title.replace('–', '--'))[0]
         raw = re.sub(r'\\(?:textbf|underline)\{([^{}]*)\}', r'\1', raw)

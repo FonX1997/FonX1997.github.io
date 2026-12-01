@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
 PAPER_COUNT = len(PAPERS)
-SCI_PAPER_COUNT = 20
+# Includes PIRR-LADRC (corresponding author) and PCRT-AKF (coauthor), accepted 2026-12-01.
+SCI_PAPER_COUNT = 22
 PUBLICATION_SUMMARY_EN = f'{SCI_PAPER_COUNT} SCI-indexed journal articles published or accepted.'
 PUBLICATION_SUMMARY_ZH = f'已发表及接收 SCI 期刊论文 {SCI_PAPER_COUNT} 篇。'
 seal_data = base64.b64encode((ROOT/'assets/beihang-seal.jpg').read_bytes()).decode('ascii')
@@ -136,7 +137,7 @@ def shell(page, content):
 <header class="site-header"><div class="header-inner">{university_brand()}<nav aria-label="Main navigation">{nav}<a href="index.html#service" data-nav="service">{bi('Service','学术服务')}</a></nav>
 <div class="language-switch" role="group" aria-label="Website language"><button type="button" data-set-language="en" aria-label="Read in English">EN</button><button type="button" data-set-language="zh" aria-label="切换为中文">中文</button></div></div></header>
 <div class="site-layout">{sidebar()}<div class="content-column">
-<main id="main">{content}</main><footer><span>© 2026 Feng Li</span><span>{bi('Last updated: November 2026','更新于 2026 年 11 月')}</span></footer></div></div>
+<main id="main">{content}</main><footer><span>© 2026 Feng Li</span><span>{bi('Last updated: December 2026','更新于 2026 年 12 月')}</span></footer></div></div>
 <dialog id="bibtex-dialog" aria-labelledby="bibtex-title"><div class="dialog-heading"><h2 id="bibtex-title">BibTeX</h2><button id="close-bibtex" class="close-button" type="button" aria-label="Close BibTeX">×</button></div><p id="bibtex-paper-title"></p><pre id="bibtex-code" tabindex="0"></pre><div class="dialog-actions"><a id="download-bibtex" download>Download .bib</a><button class="primary-button" id="copy-bibtex" type="button">{bi('Copy BibTeX','复制 BibTeX')}</button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></dialog>
 </body></html>'''
 

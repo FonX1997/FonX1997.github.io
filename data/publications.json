@@ -323,6 +323,47 @@
     "url": "https://doi.org/10.1109/tim.2023.3301054"
   },
   {
+    "id": "isa",
+    "journal": "ISA Transactions",
+    "title": "PIRR-LADRC: Physics-Informed Residual-Rate Learning-Enhanced Linear Active Disturbance Rejection Control",
+    "year": 2026,
+    "doi": null,
+    "role": "corresponding",
+    "tags": [
+      "learning",
+      "control"
+    ],
+    "selected": false,
+    "accepted": true,
+    "acceptedDate": "2026-12-01",
+    "impact": 6.6,
+    "quartile": "Q1",
+    "top": false,
+    "esi": false,
+    "authors": [
+      {
+        "given": "Jiaxin",
+        "family": "Liu"
+      },
+      {
+        "given": "Zhuo",
+        "family": "Wang"
+      },
+      {
+        "given": "Feng",
+        "family": "Li"
+      },
+      {
+        "given": "Qi",
+        "family": "Zheng"
+      },
+      {
+        "given": "Xusheng",
+        "family": "Lei"
+      }
+    ]
+  },
+  {
     "id": "measurement",
     "journal": "Measurement",
     "title": "Spin-Decoupling Calibration Method for Coil Constants in Optically Pumped Comagnetometers",
