@@ -164,8 +164,7 @@ home += section('Education & appointments','教育及工作经历',education)
 
 honors = '''<ol class="timeline">
 <li><span class="timeline-date">2026.11</span><div><h3>'''+bi('Best Peer Reviewer','最佳审稿人奖')+'''</h3><p>'''+bi('3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026)','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）')+'''</p></div></li>
-<li><span class="timeline-date">2026.11</span><div><h3>'''+bi('Best Track Organization Award','最佳分论坛组织奖')+'''</h3><p>'''+bi('3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026)','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）')+'''</p></div></li>
-<li><span class="timeline-date">2026.11</span><div><h3>'''+bi('Best Poster Award','最佳海报奖')+'''</h3><p>'''+bi('3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026)','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）')+'''</p></div></li></ol>'''
+<li><span class="timeline-date">2026.11</span><div><h3>'''+bi('Best Track Organization Award','最佳分论坛组织奖')+'''</h3><p>'''+bi('3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026)','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）')+'''</p></div></li></ol>'''
 home += section('Honors & awards','荣誉与奖励',honors,id='honors')
 
 service = '''<ul class="service-list">
@@ -174,7 +173,7 @@ service = '''<ul class="service-list">
 <li>'''+bi('Youth Editorial Board Member','青年编委')+''', <i>Embodied and Biomimetic Intelligence</i> (EBI).</li>
 <li>'''+bi('Track Co-chair, 2026 IEEE 3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026).','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）分论坛主席。')+'''</li>
 <li>'''+bi('Member, Chinese Association of Automation; Committee Member, CAA Technical Committee on Adaptive Dynamic Programming and Reinforcement Learning (TC-ADPRL).','中国自动化学会会员；中国自动化学会自适应动态规划与强化学习（ADPRL）专业委员会委员。')+'''</li>
-<li>'''+bi('Reviewer for <i>IEEE Transactions on Industrial Informatics</i>, <i>IEEE Transactions on Instrumentation and Measurement</i>, <i>ISA Transactions</i>, and conferences including IEEE ISAICS 2026, CCC, and IACOP.','担任 <i>IEEE Transactions on Industrial Informatics</i>、<i>IEEE Transactions on Instrumentation and Measurement</i>、<i>ISA Transactions</i> 等期刊及 2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）、CCC、IACOP 等会议审稿人。')+'</li></ul>'
+<li>'''+bi('Reviewer for <i>IEEE Transactions on Industrial Informatics</i>, <i>IEEE Transactions on Instrumentation and Measurement</i>, <i>ISA Transactions</i>, and conferences including IEEE ISAICS, CCC, and IACOP.','担任 <i>IEEE Transactions on Industrial Informatics</i>、<i>IEEE Transactions on Instrumentation and Measurement</i>、<i>ISA Transactions</i> 等期刊及 IEEE ISAICS、CCC、IACOP 等会议审稿人。')+'</li></ul>'
 home += section('Academic service','学术服务',service,id='service')
 (ROOT/'index.html').write_text(shell('home',home))
 
