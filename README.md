@@ -21,6 +21,7 @@
 
 - `index.html`：个人简介、研究方向列表、代表作、教育经历、学术服务。
 - 首页五篇代表作依次为 SCIS、IEEE TSMCS、IEEE TFS、IEEE TIM、Applied Soft Computing，展示顺序在 `tools/build_site.py` 的 `selected_order` 中维护。
+- 首页论文及 ISA 论文的标题链接到出版社官方文章页，每篇论文下方独立显示可点击的 DOI；官方文章地址在 `tools/collect_publications.py` 的 `PUBLISHER_URL_OVERRIDES` 中维护。
 - `research.html`：研究方向与科研项目。
 - `publications.html`：14 篇第一／通讯作者论文，支持检索、年份筛选、BibTeX 复制与下载。
 - 网站不提供个人简历 PDF 下载；原始中英文简历保留在本地，作为资料参考。

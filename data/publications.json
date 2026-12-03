@@ -126,7 +126,7 @@
     ],
     "pages": "1-18",
     "source": "https://api.crossref.org/works/10.1109/tsmc.2026.3744356",
-    "url": "https://doi.org/10.1109/tsmc.2026.3744356"
+    "url": "https://ieeexplore.ieee.org/document/11755612/"
   },
   {
     "id": "tfs",
@@ -173,7 +173,7 @@
     ],
     "pages": "1-14",
     "source": "https://api.crossref.org/works/10.1109/tfuzz.2026.3745076",
-    "url": "https://doi.org/10.1109/tfuzz.2026.3745076"
+    "url": "https://ieeexplore.ieee.org/document/11741300/"
   },
   {
     "id": "fr",
@@ -267,7 +267,7 @@
     "pages": "116607",
     "articleNumber": "116607",
     "source": "https://api.crossref.org/works/10.1016/j.asoc.2026.116607",
-    "url": "https://doi.org/10.1016/j.asoc.2026.116607"
+    "url": "https://www.sciencedirect.com/science/article/pii/S1568494626020557"
   },
   {
     "id": "tim",
@@ -320,7 +320,7 @@
     "volume": "72",
     "pages": "1-10",
     "source": "https://api.crossref.org/works/10.1109/tim.2023.3301054",
-    "url": "https://doi.org/10.1109/tim.2023.3301054"
+    "url": "https://ieeexplore.ieee.org/document/10203035/"
   },
   {
     "id": "isa",
@@ -364,7 +364,7 @@
     "publishedOnline": "2026-12-02",
     "source": "https://api.crossref.org/works/10.1016/j.isatra.2026.12.001",
     "publisherSource": "https://api.elsevier.com/content/article/PII:S0019057826006051?httpAccept=text/xml",
-    "url": "https://doi.org/10.1016/j.isatra.2026.12.001"
+    "url": "https://www.sciencedirect.com/science/article/pii/S0019057826006051"
   },
   {
     "id": "measurement",

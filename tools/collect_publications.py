@@ -32,6 +32,15 @@ AUTHOR_OVERRIDES = {
     'tsmcs': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Derong', 'Liu'), ('Kai', 'Wei'), ('Shan', 'Xue'), ('Ruigang', 'Wang'), ('Xinxiu', 'Zhou'), ('Haoying', 'Pang'), ('Qi', 'Zheng'), ('Jiahang', 'Li'), ('Xusheng', 'Lei'), ('Wei', 'Quan')],
     'ijss': [('Feng', 'Li'), ('Min', 'Zhang'), ('Zhuo', 'Wang'), ('Jiahang', 'Li'), ('Ruigang', 'Wang')],
 }
+# Article destinations verified against Crossref publisher resources and DOI redirects.
+PUBLISHER_URL_OVERRIDES = {
+    'tsmcs': 'https://ieeexplore.ieee.org/document/11755612/',
+    'tfs': 'https://ieeexplore.ieee.org/document/11741300/',
+    'tim': 'https://ieeexplore.ieee.org/document/10203035/',
+    'asc': 'https://www.sciencedirect.com/science/article/pii/S1568494626020557',
+    'isa': 'https://www.sciencedirect.com/science/article/pii/S0019057826006051',
+}
+
 def get(url):
     request = urllib.request.Request(url, headers={'User-Agent': 'FengLiAcademicHomepage/1.0 (bibliographic metadata)'})
     with urllib.request.urlopen(request, timeout=14) as response:
@@ -83,6 +92,8 @@ def collect(spec):
     if key == 'scis':
         paper['source'] = 'https://www.sciengine.com/doi/10.1360/s11432-026-5050-y'
         paper['url'] = paper['source']
+    elif key in PUBLISHER_URL_OVERRIDES:
+        paper['url'] = PUBLISHER_URL_OVERRIDES[key]
     elif paper['doi']:
         paper['url'] = 'https://doi.org/' + paper['doi']
     return paper
