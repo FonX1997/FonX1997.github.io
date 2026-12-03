@@ -151,7 +151,9 @@ about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{PUBLICATION_SUMMARY_EN}</p>',
 home = section('About me','学术简介',about,id='about',level=1)
 home_directions = '<ul class="home-directions">'+''.join('<li>'+bi(en,zh)+'</li>' for en,zh in [('AI & intelligent control','人工智能与智能控制'),('Atomic spin inertial sensing','原子自旋惯性测量'),('Quantum precision measurement','量子精密测量')])+'</ul>'
 home += section('Research areas','研究方向',home_directions,id='research-areas')
-selected = ''.join(publication(p) for p in PAPERS if p['selected'])
+selected_order = ('scis', 'tsmcs', 'tfs', 'tim', 'asc')
+selected_by_id = {p['id']: p for p in PAPERS if p['selected']}
+selected = ''.join(publication(selected_by_id[paper_id]) for paper_id in selected_order)
 home += section('Selected publications','代表性论文',selected, extra=link('publications.html',bi('Publication list →','查看论文列表 →')))
 
 education = '''<ol class="timeline">

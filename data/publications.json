@@ -186,7 +186,7 @@
       "learning",
       "quantum"
     ],
-    "selected": true,
+    "selected": false,
     "accepted": false,
     "impact": 7.0,
     "quartile": "Q1",
@@ -239,7 +239,7 @@
     "tags": [
       "learning"
     ],
-    "selected": false,
+    "selected": true,
     "accepted": false,
     "impact": 7.8,
     "quartile": "Q1",
@@ -281,7 +281,7 @@
       "control",
       "quantum"
     ],
-    "selected": false,
+    "selected": true,
     "accepted": false,
     "impact": 7.0,
     "quartile": "Q1",
@@ -554,7 +554,7 @@
     "tags": [
       "quantum"
     ],
-    "selected": true,
+    "selected": false,
     "accepted": false,
     "impact": 4.5,
     "quartile": "Q1",
