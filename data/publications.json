@@ -327,15 +327,14 @@
     "journal": "ISA Transactions",
     "title": "PIRR-LADRC: Physics-Informed Residual-Rate Learning-Enhanced Linear Active Disturbance Rejection Control",
     "year": 2026,
-    "doi": null,
+    "doi": "10.1016/j.isatra.2026.12.001",
     "role": "corresponding",
     "tags": [
       "learning",
       "control"
     ],
     "selected": false,
-    "accepted": true,
-    "acceptedDate": "2026-12-01",
+    "accepted": false,
     "impact": 6.6,
     "quartile": "Q1",
     "top": false,
@@ -361,7 +360,11 @@
         "given": "Xusheng",
         "family": "Lei"
       }
-    ]
+    ],
+    "publishedOnline": "2026-12-02",
+    "source": "https://api.crossref.org/works/10.1016/j.isatra.2026.12.001",
+    "publisherSource": "https://api.elsevier.com/content/article/PII:S0019057826006051?httpAccept=text/xml",
+    "url": "https://doi.org/10.1016/j.isatra.2026.12.001"
   },
   {
     "id": "measurement",

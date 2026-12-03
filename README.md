@@ -34,4 +34,4 @@ IJSS 已于 2026 年 11 月 6 日在线发表，DOI 为 10.1080/00207721.2026.27
 
 2026 年 12 月 1 日新增接收论文：ISA Transactions 的 PIRR-LADRC（通讯作者），列入论文列表；Neurocomputing 的 PCRT-AKF: Physics-Constrained Residual Transformer Enhanced Adaptive Kalman Filter with Structured Noise Covariance Attribution in Optical Levitation Systems（共同作者），仅计入 SCI 总数。SCI 总数由 20 增至 22 篇，第一／通讯作者 SCI 论文由 12 增至 13 篇；另有 Fundamental Research 第一作者论文 1 篇，故本页列出 14 篇。
 
-ISA Transactions 标注已接收，尚未填写 DOI、卷期及页码；作者顺序依据用户提供的稿件首页。新增期刊指标为 JCR Q1、IF 6.6，影响因子核对于 [Elsevier 期刊页面](https://shop.elsevier.com/journals/isa-transactions/0019-0578)。
+ISA Transactions 的 PIRR-LADRC 已于 2026 年 12 月 2 日在线发表，DOI 为 10.1016/j.isatra.2026.12.001，尚无卷期及页码；作者及 DOI 已核对 Crossref，在线发表日期核对于 Elsevier 出版社 API。通讯作者标注及论文排序保持不变，论文总数不重复增加。期刊指标为 JCR Q1、IF 6.6，影响因子核对于 [Elsevier 期刊页面](https://shop.elsevier.com/journals/isa-transactions/0019-0578)。
