@@ -145,9 +145,11 @@ INTRO_EN = '''I am an Assistant Research Fellow and Postdoctoral Researcher at <
 INTRO_ZH = '''我现任<strong>北京航空航天大学杭州创新研究院助理研究员（博士后）</strong>，合作导师为<strong>房建成院士、李建利教授</strong>。2025 年获北京航空航天大学电子信息博士学位，博士生导师为<strong>王卓教授</strong>。'''
 FOCUS_EN = '''My research connects <strong>artificial intelligence and intelligent control</strong> with <strong>atomic spin inertial sensing and quantum precision measurement</strong>. I develop physics-informed learning, reinforcement learning, adaptive dynamic programming, and digital-twin parallel control for system modeling, state estimation, and multiphysics disturbance compensation.'''
 FOCUS_ZH = '''我的研究围绕<strong>人工智能与智能控制算法</strong>及其在<strong>原子自旋惯性测量、量子精密测量</strong>中的应用展开，重点研究物理约束深度学习、强化学习、自适应动态规划与数字孪生平行控制，开展系统建模、状态估计及多物理场耦合扰动补偿。'''
+ABOUT_PUBLICATION_SUMMARY_EN = f'''I have published or had accepted <strong>{SCI_PAPER_COUNT} SCI-indexed journal articles</strong>, including <strong>11 as first author</strong> and <strong>2 as corresponding author</strong>, with <strong>3 papers in CAS Tier 1 Top journals</strong> and <strong>1 ESI Highly Cited Paper</strong>. I have also published <strong>1 first-author paper</strong> in <i>Fundamental Research</i>.'''
+ABOUT_PUBLICATION_SUMMARY_ZH = f'''已发表及接收 SCI 期刊论文 <strong>{SCI_PAPER_COUNT} 篇</strong>，其中第一作者 <strong>11 篇</strong>、通讯作者 <strong>2 篇</strong>，含中科院一区 Top 期刊论文 <strong>3 篇</strong>、ESI 高被引论文 <strong>1 篇</strong>；另以第一作者在 <i>Fundamental Research</i> 发表论文 <strong>1 篇</strong>。'''
 
-about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{PUBLICATION_SUMMARY_EN}</p>',
-           f'<p>{INTRO_ZH}</p><p>{FOCUS_ZH}</p><p>{PUBLICATION_SUMMARY_ZH}</p>',True)
+about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{ABOUT_PUBLICATION_SUMMARY_EN}</p>',
+           f'<p>{INTRO_ZH}</p><p>{FOCUS_ZH}</p><p>{ABOUT_PUBLICATION_SUMMARY_ZH}</p>',True)
 home = section('About me','学术简介',about,id='about',level=1)
 home_directions = '<ul class="home-directions">'+''.join('<li>'+bi(en,zh)+'</li>' for en,zh in [('AI & intelligent control','人工智能与智能控制'),('Atomic spin inertial sensing','原子自旋惯性测量'),('Quantum precision measurement','量子精密测量')])+'</ul>'
 home += section('Research areas','研究方向',home_directions,id='research-areas')
