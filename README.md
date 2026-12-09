@@ -26,6 +26,7 @@
 - `publications.html`：14 篇第一／通讯作者论文，支持检索、年份筛选、BibTeX 复制与下载。
 - 网站不提供个人简历 PDF 下载；原始中英文简历保留在本地，作为资料参考。
 - `data/publications.json`：论文信息，期刊指标与接收状态按当前中文版简历填写；公开 DOI 的作者及卷页元数据已通过 Crossref 核对，SCIS 按期刊官网记录。
+- `data/coauthored_publications.json`：仅计入 SCI 总数的合作作者论文记录，保存正式发表信息及作者顺序，不并入第一／通讯作者代表作列表。
 - `tools/build_site.py`：使用 Python 标准库重新生成全部页面与 BibTeX 文件。
 
 无需安装依赖或运行框架。直接访问已生成的 HTML 即可；BibTeX 复制功能在 localhost 或 HTTPS 下可用。
@@ -37,3 +38,5 @@ IJSS 已于 2026 年 11 月 6 日在线发表，DOI 为 10.1080/00207721.2026.27
 2026 年 12 月 1 日新增接收论文：ISA Transactions 的 PIRR-LADRC（通讯作者），列入论文列表；Neurocomputing 的 PCRT-AKF: Physics-Constrained Residual Transformer Enhanced Adaptive Kalman Filter with Structured Noise Covariance Attribution in Optical Levitation Systems（共同作者），仅计入 SCI 总数。SCI 总数由 20 增至 22 篇，第一／通讯作者 SCI 论文由 12 增至 13 篇；另有 Fundamental Research 第一作者论文 1 篇，故本页列出 14 篇。
 
 ISA Transactions 的 PIRR-LADRC 已于 2026 年 12 月 2 日在线发表，DOI 为 10.1016/j.isatra.2026.12.001，尚无卷期及页码；作者及 DOI 已核对 Crossref，在线发表日期核对于 Elsevier 出版社 API。通讯作者标注及论文排序保持不变，论文总数不重复增加。期刊指标为 JCR Q1、IF 6.6，影响因子核对于 [Elsevier 期刊页面](https://shop.elsevier.com/journals/isa-transactions/0019-0578)。
+
+Neurocomputing 的 PCRT-AKF 已于 2026 年 12 月 8 日在线发表，DOI 为 [10.1016/j.neucom.2026.135936](https://doi.org/10.1016/j.neucom.2026.135936)，文章编号为 135936，尚无卷期。作者依次为 Qi Zheng、Wenfeng Fan、Feng Li、Jian Wu、Pengxu Zhu、Wei Quan，李峰为第三作者；作者顺序及 DOI 已核对 Crossref，在线发表日期核对 Elsevier 出版社 API。本篇此前已按接收计入 SCI 总数，正式发表不重复增加：SCI 总数仍为 22 篇，其中第一作者 11 篇、通讯作者 2 篇；另有 Fundamental Research 第一作者论文 1 篇。中英文简历中的统计口径保持一致，无需调整数量。

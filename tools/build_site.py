@@ -8,7 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
 PAPER_COUNT = len(PAPERS)
-# Includes PIRR-LADRC (corresponding author) and PCRT-AKF (coauthor), accepted 2026-12-01.
+# Includes PIRR-LADRC (corresponding author) and PCRT-AKF (third author), counted on acceptance.
+# PCRT-AKF was published online 2026-12-08; see data/coauthored_publications.json.
 SCI_PAPER_COUNT = 22
 PUBLICATION_SUMMARY_EN = f'{SCI_PAPER_COUNT} SCI-indexed journal articles published or accepted.'
 PUBLICATION_SUMMARY_ZH = f'已发表及接收 SCI 期刊论文 {SCI_PAPER_COUNT} 篇。'

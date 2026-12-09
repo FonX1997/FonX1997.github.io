@@ -1,0 +1,25 @@
+[
+  {
+    "id": "pcrt-akf",
+    "journal": "Neurocomputing",
+    "title": "PCRT-AKF: Physics-constrained residual transformer enhanced adaptive kalman filter with structured noise covariance attribution in optical levitation systems",
+    "year": 2026,
+    "doi": "10.1016/j.neucom.2026.135936",
+    "articleNumber": "135936",
+    "role": "coauthor",
+    "authorPosition": 3,
+    "accepted": false,
+    "publishedOnline": "2026-12-08",
+    "includedInSciTotal": true,
+    "authors": [
+      {"given": "Qi", "family": "Zheng"},
+      {"given": "Wenfeng", "family": "Fan"},
+      {"given": "Feng", "family": "Li"},
+      {"given": "Jian", "family": "Wu"},
+      {"given": "Pengxu", "family": "Zhu"},
+      {"given": "Wei", "family": "Quan"}
+    ],
+    "source": "https://api.crossref.org/works/10.1016/j.neucom.2026.135936",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0925231226033345"
+  }
+]
