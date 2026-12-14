@@ -13,7 +13,7 @@
     try { localStorage.setItem('feng-li-language', lang); } catch {}
     document.querySelectorAll('[data-set-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLanguage === lang)));
     const search = document.getElementById('publication-search');
-    if (search) search.placeholder = text('Search papers, journals, or topics…', '检索论文标题、期刊或英文关键词…');
+    if (search) search.placeholder = text('Search papers…', '检索论文或期刊…');
     const allYears = document.querySelector('#publication-year option[value="all"]');
     if (allYears) allYears.textContent = text('All years', '全部年份');
     filterPapers();
