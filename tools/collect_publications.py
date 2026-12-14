@@ -15,10 +15,10 @@ SPECS = [
     ('tfs', 'IEEE Transactions on Fuzzy Systems', 'Belief- and Risk-Driven Interval Type-2 Neuro-Fuzzy Output-Feedback Control for Partially Observed Stochastic Nonlinear Systems', '10.1109/TFUZZ.2026.3745076', 'first', ['learning', 'control'], True),
     ('fr', 'Fundamental Research', 'Stochastic Spin Modeling and ANEU-TCN for Directional Magnetic Noise Estimation in Atomic Comagnetometers', '10.1016/j.fmre.2026.05.018', 'first', ['learning', 'quantum'], False),
     ('asc', 'Applied Soft Computing', 'Basis-Adaptive Spectral Optimization via Learnable Graph Fourier Bases', '10.1016/j.asoc.2026.116607', 'first', ['learning'], True),
-    ('tim', 'IEEE Transactions on Instrumentation and Measurement', 'Magnetic Field Compensation Control for Spin-Exchange Relaxation-Free Comagnetometer Using Reinforcement Learning', None, 'first', ['learning', 'control', 'quantum'], True),
+    ('tim', 'IEEE Transactions on Instrumentation and Measurement', 'Magnetic Field Compensation Control for Spin-Exchange Relaxation-Free Comagnetometer Using Reinforcement Learning', '10.1109/tim.2023.3301054', 'first', ['learning', 'control', 'quantum'], True),
     ('isa', 'ISA Transactions', 'PIRR-LADRC: Physics-Informed Residual-Rate Learning-Enhanced Linear Active Disturbance Rejection Control', '10.1016/j.isatra.2026.12.001', 'corresponding', ['learning', 'control'], False),
     ('measurement', 'Measurement', 'Spin-Decoupling Calibration Method for Coil Constants in Optically Pumped Comagnetometers', '10.1016/j.measurement.2025.118819', 'first', ['quantum'], False),
-    ('nld', 'Nonlinear Dynamics', 'Heating Temperature Control and Driving Voltage Nonlinear Feedback of LCVR for Stabilizing Laser Power in Atomic Spin Gyroscopes', None, 'first', ['control', 'quantum'], False),
+    ('nld', 'Nonlinear Dynamics', 'Heating Temperature Control and Driving Voltage Nonlinear Feedback of LCVR for Stabilizing Laser Power in Atomic Spin Gyroscopes', '10.1007/s11071-025-11122-2', 'first', ['control', 'quantum'], False),
     ('cep', 'Control Engineering Practice', 'Exponential Decay Adaptive Robust Control for Electron Spin Magnetization in Atomic Spin Gyroscopes', '10.1016/j.conengprac.2025.106405', 'first', ['control', 'quantum'], False),
     ('iscience', 'iScience', 'In Situ Real-Time Measurement for Electron Spin Polarization in Atomic Spin Gyroscopes', '10.1016/j.isci.2025.111757', 'first', ['quantum'], False),
     ('ijss', 'International Journal of Systems Science', 'PI-FAS-CLO: Physics-Informed Fully Actuated System-Coordinate Learning Observer', '10.1080/00207721.2026.2756564', 'first', ['learning', 'control'], False),
@@ -34,6 +34,7 @@ AUTHOR_OVERRIDES = {
 }
 # Article destinations verified against Crossref publisher resources and DOI redirects.
 PUBLISHER_URL_OVERRIDES = {
+    'nld': 'https://link.springer.com/article/10.1007/s11071-025-11122-2',
     'tsmcs': 'https://ieeexplore.ieee.org/document/11755612/',
     'tfs': 'https://ieeexplore.ieee.org/document/11741300/',
     'tim': 'https://ieeexplore.ieee.org/document/10203035/',
@@ -78,6 +79,11 @@ def collect(spec):
             if metadata.get(source):
                 paper[target] = metadata[source]
         paper['source'] = 'https://api.crossref.org/works/' + metadata['DOI']
+    if key == 'tim':
+        # The IEEE article number and the page range identify different things.
+        paper['articleNumber'] = '9511010'
+    if 'CCF-A' in line:
+        paper['ccf'] = 'A'
     if key in AUTHOR_OVERRIDES:
         paper['authors'] = [{'given': given, 'family': family} for given, family in AUTHOR_OVERRIDES[key]]
     if key == 'isa' and not paper['accepted']:
@@ -100,6 +106,9 @@ def collect(spec):
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
     papers = list(pool.map(collect, SPECS))
+failed = [p['id'] for p in papers if p.get('metadata_warning') or not p.get('authors')]
+if failed:
+    raise SystemExit(f'Incomplete metadata for {failed}. Existing publication data left unchanged.')
 (ROOT/'data/publications.json').write_text(json.dumps(papers, ensure_ascii=False, indent=2)+'\n')
 print(json.dumps({'papers': len(papers), 'registered_metadata': sum('source' in p for p in papers),
                   'warnings': [{p['id']: p.get('metadata_warning', 'No complete registered author list')} for p in papers if not p.get('authors')]}, ensure_ascii=False))

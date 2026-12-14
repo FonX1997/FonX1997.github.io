@@ -33,11 +33,13 @@ try {
     for (const paper of records) {
       const article = page.locator(`#paper-${paper.id}`);
       assert.equal(await article.locator('h3').innerText(),paper.title);
+      if (paper.url) assert.equal(await article.locator('h3 a').getAttribute('href'), paper.url);
+      if (paper.ccf) assert.ok((await article.locator('.publication-meta').innerText()).includes('CCF-'+paper.ccf));
       const names = await article.locator('.authors').innerText();
       for(const author of paper.authors) assert.ok(names.includes(`${author.given} ${author.family}`),`${paper.id}: missing author`);
       assert.ok(!names.includes('et al.'));
       const journal = await article.locator('.journal').innerText();
-      for(const value of [paper.journal,String(paper.year),paper.volume,paper.articleNumber,paper.pages?.replaceAll('-','–')].filter(Boolean)) assert.ok(journal.includes(value),`${paper.id}: missing ${value}`);
+      for(const value of [paper.journal,String(paper.year),paper.volume,paper.number && "("+paper.number+")",paper.articleNumber,paper.pages?.replaceAll('-','–')].filter(Boolean)) assert.ok(journal.includes(value),`${paper.id}: missing ${value}`);
       assert.ok(journal.includes(`JCR ${paper.quartile}`));
       assert.ok(journal.includes(`IF ${paper.impact.toFixed(1)}`));
       if(paper.doi) {
@@ -69,6 +71,9 @@ try {
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
   await checkFullCitations(metadata);
+  assert.match(await page.locator('#paper-nld .journal').innerText(), /Nonlinear Dynamics, 2025, 113\(14\): 18399–18411\. \(JCR Q1, IF 5\.2\)/);
+  assert.match(await page.locator('#paper-tim .journal').innerText(), /72, Art\. 9511010, pp\. 1–10/);
+  assert.match(await page.locator('#paper-tsmcs .journal').innerText(), /56\(12\): 7769–7786/);
   assert.match(await page.locator('.publication-summary').innerText(), /JCR Q1 论文 14 篇/);
   assert.match(await page.locator('.metric-note').innerText(), /首次在线发表.*最高分区/);
   assert.match(await page.locator('#paper-aqt .metrics').innerText(), /JCR Q1, IF 4\.4/);

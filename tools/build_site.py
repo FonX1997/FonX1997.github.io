@@ -55,8 +55,8 @@ def bibtex(paper):
     for field in ('volume', 'number', 'pages'):
         if paper.get(field):
             fields.append((field, str(paper[field]).replace('-', '--') if field=='pages' else str(paper[field])))
-    if paper.get('articleNumber') and not paper.get('pages'):
-        fields.append(('pages', paper['articleNumber']))
+    if paper.get('articleNumber') and paper['articleNumber'] != paper.get('pages'):
+        fields.append(('eid' if paper.get('pages') else 'pages', paper['articleNumber']))
     if paper.get('doi'):
         fields.append(('doi', paper['doi']))
     if paper.get('url'):
@@ -86,6 +86,8 @@ def publication(p):
     badges = ''
     if p['top']:
         badges += '<span class="badge top">'+bi('CAS Tier 1 · Top', '中科院一区 Top')+'</span>'
+    if p.get('ccf'):
+        badges += '<span class="badge">CCF-'+esc(p['ccf'])+'</span>'
     if p['esi']:
         badges += '<span class="badge cited">'+bi('ESI Highly Cited', 'ESI 高被引')+'</span>'
     if p['accepted']:
@@ -98,7 +100,9 @@ def publication(p):
         issue += ', '+esc(p['volume'])
     if p.get('number'):
         issue += f'({esc(p["number"])})'
-    if p.get('articleNumber'):
+    if p.get('articleNumber') and p.get('pages') and p['pages'] != p['articleNumber']:
+        issue += ', Art. '+esc(p['articleNumber'])+', pp. '+esc(p['pages']).replace('-', '–')
+    elif p.get('articleNumber'):
         issue += ': '+esc(p['articleNumber'])
     elif p.get('pages'):
         issue += (': ' if p.get('volume') else ', pp. ')+esc(p['pages']).replace('-', '–')

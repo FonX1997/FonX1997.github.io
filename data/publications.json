@@ -55,7 +55,8 @@
       }
     ],
     "source": "https://www.sciengine.com/doi/10.1360/s11432-026-5050-y",
-    "url": "https://www.sciengine.com/doi/10.1360/s11432-026-5050-y"
+    "url": "https://www.sciengine.com/doi/10.1360/s11432-026-5050-y",
+    "ccf": "A"
   },
   {
     "id": "tsmcs",
@@ -124,9 +125,11 @@
         "family": "Quan"
       }
     ],
-    "pages": "1-18",
+    "pages": "7769-7786",
     "source": "https://api.crossref.org/works/10.1109/tsmc.2026.3744356",
-    "url": "https://ieeexplore.ieee.org/document/11755612/"
+    "url": "https://ieeexplore.ieee.org/document/11755612/",
+    "volume": "56",
+    "number": "12"
   },
   {
     "id": "tfs",
@@ -320,7 +323,8 @@
     "volume": "72",
     "pages": "1-10",
     "source": "https://api.crossref.org/works/10.1109/tim.2023.3301054",
-    "url": "https://ieeexplore.ieee.org/document/10203035/"
+    "url": "https://ieeexplore.ieee.org/document/10203035/",
+    "articleNumber": "9511010"
   },
   {
     "id": "isa",
@@ -485,7 +489,7 @@
     "number": "14",
     "pages": "18399-18411",
     "source": "https://api.crossref.org/works/10.1007/s11071-025-11122-2",
-    "url": "https://doi.org/10.1007/s11071-025-11122-2"
+    "url": "https://link.springer.com/article/10.1007/s11071-025-11122-2"
   },
   {
     "id": "cep",
