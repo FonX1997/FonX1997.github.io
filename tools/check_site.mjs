@@ -17,6 +17,7 @@ try {
   await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1);
   assert.ok(await page.getByRole('heading',{name:'About me',exact:true}).isVisible());
+  assert.match(await page.locator('#about').innerText(), /All 14 first- or corresponding-author articles.*JCR Q1/);
   assert.equal(await page.locator('.publication').count(),5);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
@@ -26,6 +27,7 @@ try {
   await page.screenshot({path:path.join(output,'desktop-home-first-screen.png')});
   await page.getByRole('button',{name:'切换为中文'}).click();
   assert.ok(await page.getByRole('heading',{name:'学术简介',exact:true}).isVisible());
+  assert.match(await page.locator('#about').innerText(), /22 篇.*第一作者 11 篇、通讯作者 2 篇.*14 篇第一或通讯作者论文均为 JCR Q1/);
   const metadata = JSON.parse(await fs.readFile(new URL('../data/publications.json',import.meta.url),'utf8'));
   async function checkFullCitations(records) {
     for (const paper of records) {
@@ -67,6 +69,9 @@ try {
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
   await checkFullCitations(metadata);
+  assert.match(await page.locator('.publication-summary').innerText(), /JCR Q1 论文 14 篇/);
+  assert.match(await page.locator('.metric-note').innerText(), /首次在线发表.*最高分区/);
+  assert.match(await page.locator('#paper-aqt .metrics').innerText(), /JCR Q1, IF 4\.4/);
   const search = page.locator('#publication-search');
   await search.fill('ANEU-TCN');
   assert.equal(await page.locator('#publication-list .publication:visible').count(),1);
@@ -98,6 +103,8 @@ try {
   }
   await page.getByRole('button',{name:'Read in English'}).click();
   assert.equal(await page.locator('#publication-count').innerText(),'14 papers');
+  assert.match(await page.locator('.publication-summary').innerText(), /14 JCR Q1 papers/);
+  assert.match(await page.locator('.metric-note').innerText(), /first online publication.*highest quartile/);
   await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.activeElement?.blur();});
   await page.waitForFunction(()=>scrollY===0);
   await page.screenshot({path:path.join(output,'desktop-publications.png'),fullPage:true});

@@ -8,6 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = json.loads((ROOT/'data/publications.json').read_text())
 PAPER_COUNT = len(PAPERS)
+# These counts cover the first- and corresponding-author list only.
+# Fundamental Research is listed separately from the SCI total in both CVs.
+SCI_LEAD = [p for p in PAPERS if p['id'] != 'fr']
+FIRST_COUNT = sum(p['role'] == 'first' for p in SCI_LEAD)
+CORRESPONDING_COUNT = sum(p['role'] == 'corresponding' for p in SCI_LEAD)
+Q1_COUNT = sum(p['quartile'] == 'Q1' for p in PAPERS)
+TOP_COUNT = sum(p['top'] for p in PAPERS)
+ESI_COUNT = sum(p['esi'] for p in PAPERS)
 # Includes PIRR-LADRC (corresponding author) and PCRT-AKF (third author), counted on acceptance.
 # PCRT-AKF was published online 2026-12-08; see data/coauthored_publications.json.
 SCI_PAPER_COUNT = 22
@@ -165,8 +173,10 @@ INTRO_EN = '''I am an Assistant Research Fellow and Postdoctoral Researcher at <
 INTRO_ZH = '''我现任<strong>北京航空航天大学杭州创新研究院助理研究员（博士后）</strong>，合作导师为<strong>房建成院士、<wbr>李建利教授</strong>。2025 年获北京航空航天大学电子信息博士学位，博士生导师为<strong>王卓教授</strong>。'''
 FOCUS_EN = '''My research connects <strong>artificial intelligence and intelligent control</strong> with <strong>atomic spin inertial sensing and quantum precision measurement</strong>. I develop physics-informed learning, reinforcement learning, adaptive dynamic programming, and digital-twin parallel control for system modeling, state estimation, and multiphysics disturbance compensation.'''
 FOCUS_ZH = '''我的研究围绕<strong>人工智能与智能控制算法</strong>及其在<strong>原子自旋惯性测量、量子精密测量</strong>中的应用展开，重点研究物理约束深度学习、强化学习、自适应动态规划与数字孪生平行控制，开展系统建模、状态估计及多物理场耦合扰动补偿。'''
-ABOUT_PUBLICATION_SUMMARY_EN = f'''I have published or had accepted <strong>{SCI_PAPER_COUNT}</strong> SCI-indexed journal articles, including <strong>11</strong> as first author and <strong>2</strong> as corresponding author, with <strong>3</strong> papers in CAS Tier 1 Top journals and <strong>1</strong> ESI Highly Cited Paper. I have also published <strong>1</strong> first-author paper in <i>Fundamental Research</i>.'''
-ABOUT_PUBLICATION_SUMMARY_ZH = f'''已发表及接收 SCI 期刊论文 <strong>{SCI_PAPER_COUNT} 篇</strong>，其中第一作者 <strong>11 篇</strong>、通讯作者 <strong>2 篇</strong>，含中科院一区 Top 期刊论文 <strong>3 篇</strong>、ESI 高被引论文 <strong>1 篇</strong>；另以第一作者在 <i>Fundamental Research</i> 发表论文 <strong>1 篇</strong>。'''
+Q1_SUMMARY_EN = (f'All {PAPER_COUNT}' if Q1_COUNT == PAPER_COUNT else f'{Q1_COUNT} of the {PAPER_COUNT}')
+Q1_SUMMARY_ZH = ('均' if Q1_COUNT == PAPER_COUNT else f'中有 {Q1_COUNT} 篇')
+ABOUT_PUBLICATION_SUMMARY_EN = f'''Of my <strong>{SCI_PAPER_COUNT}</strong> published or accepted SCI-indexed articles, I am first author on <strong>{FIRST_COUNT}</strong> and corresponding author on <strong>{CORRESPONDING_COUNT}</strong>. I also published a first-author article in <i>Fundamental Research</i>. <strong>{Q1_SUMMARY_EN}</strong> first- or corresponding-author articles appeared in journals ranked <strong>JCR Q1</strong> in at least one category at first online publication. These include <strong>{TOP_COUNT}</strong> papers in CAS Tier 1 Top journals and <strong>{ESI_COUNT}</strong> ESI Highly Cited Paper.'''
+ABOUT_PUBLICATION_SUMMARY_ZH = f'''已发表及接收 SCI 期刊论文 <strong>{SCI_PAPER_COUNT} 篇</strong>，其中第一作者 <strong>{FIRST_COUNT} 篇</strong>、通讯作者 <strong>{CORRESPONDING_COUNT} 篇</strong>。另以第一作者在 <i>Fundamental Research</i> 发表论文 1 篇。按首次在线发表时的最高学科分区统计，上述 <strong>{PAPER_COUNT} 篇</strong>第一或通讯作者论文{Q1_SUMMARY_ZH}为 <strong>JCR Q1</strong>，含中科院一区 Top 期刊论文 <strong>{TOP_COUNT} 篇</strong>、ESI 高被引论文 <strong>{ESI_COUNT} 篇</strong>。'''
 
 about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{ABOUT_PUBLICATION_SUMMARY_EN}</p>',
            f'<p>{INTRO_ZH}</p><p>{FOCUS_ZH}</p><p>{ABOUT_PUBLICATION_SUMMARY_ZH}</p>',True)
@@ -247,9 +257,15 @@ research += section('Research projects','科研项目',project_html,id='projects
 
 pubpage = '<h1>'+bi('Research publications','主要论著')+'</h1>'
 pubpage += '<p class="page-intro">'+bi(
-    f'{PUBLICATION_SUMMARY_EN} This page lists {PAPER_COUNT} first- or corresponding-author journal articles.',
-    f'{PUBLICATION_SUMMARY_ZH} 本页列出第一／通讯作者期刊论文 {PAPER_COUNT} 篇。')+'</p>'
-pubpage += '<div class="publication-summary"><span>'+bi('3 CAS Tier 1 Top papers','中科院一区 Top 论文 3 篇')+'</span><span>'+bi('1 ESI Highly Cited Paper','ESI 高被引论文 1 篇')+'</span></div>'
+    f'{PUBLICATION_SUMMARY_EN} The {PAPER_COUNT} first- or corresponding-author papers below include {len(SCI_LEAD)} SCI-indexed articles and one in <i>Fundamental Research</i>.',
+    f'{PUBLICATION_SUMMARY_ZH} 下列 {PAPER_COUNT} 篇第一或通讯作者论文中，{len(SCI_LEAD)} 篇发表于 SCI 期刊，另 1 篇发表于 <i>Fundamental Research</i>。')+'</p>'
+pubpage += '<div class="publication-summary">'+bi(
+    f'{Q1_COUNT} JCR Q1 papers', f'JCR Q1 论文 {Q1_COUNT} 篇')+bi(
+    f'{TOP_COUNT} CAS Tier 1 Top papers', f'中科院一区 Top 论文 {TOP_COUNT} 篇')+bi(
+    f'{ESI_COUNT} ESI Highly Cited Paper', f'ESI 高被引论文 {ESI_COUNT} 篇')+'</div>'
+pubpage += '<p class="page-intro metric-note">'+bi(
+    'Impact factors and quartiles come from the latest JCR available at first online publication. For journals in multiple categories, the highest quartile is shown.',
+    '影响因子与分区以论文首次在线发表时的最新版 JCR 为准。期刊涉及多个学科时，取最高分区。')+'</p>'
 pubpage += '<div class="publication-toolbar"><label class="search-label">'+icon('search')+'<span class="visually-hidden">'+bi('Search publications','检索论文')+'</span><input type="search" id="publication-search" placeholder="Search papers…" autocomplete="off"></label><label class="year-label"><span class="visually-hidden">'+bi('Publication year','发表年份')+'</span><select id="publication-year"><option value="all">All years / 全部年份</option>'+''.join(f'<option value="{year}">{year}</option>' for year in sorted({p['year'] for p in PAPERS},reverse=True))+'</select></label></div>'
 pubpage += f'<div class="publication-list-info"><span id="publication-count" role="status">{PAPER_COUNT} papers</span>'+link('assets/bibtex/Feng-Li-publications.bib',bi('Download all BibTeX ↓','下载全部 BibTeX ↓'),download='Feng-Li-publications.bib')+'</div>'
 pubpage += '<div id="publication-list">'+''.join(publication(p) for p in PAPERS)+'</div><p id="no-results" hidden>'+bi('No matching papers. Try another term or year.','没有匹配的论文，请尝试其他关键词或年份。')+'</p>'

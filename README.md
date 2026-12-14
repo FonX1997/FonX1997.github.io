@@ -25,9 +25,11 @@
 - `research.html`：研究方向与科研项目。
 - `publications.html`：14 篇第一／通讯作者论文，支持检索、年份筛选、BibTeX 复制与下载。
 - 网站不提供个人简历 PDF 下载；原始中英文简历保留在本地，作为资料参考。
-- `data/publications.json`：论文信息，期刊指标与接收状态按当前中文版简历填写；公开 DOI 的作者及卷页元数据已通过 Crossref 核对，SCIS 按期刊官网记录。
+- `data/publications.json`：论文信息，分区和 IF 使用论文首次在线发表时已发布的最新 JCR。按 JIF 取各学科最高分区，与中文版简历保持一致。公开 DOI 的作者及卷页元数据已通过 Crossref 核对，SCIS 按期刊官网记录。
 - `data/coauthored_publications.json`：仅计入 SCI 总数的合作作者论文记录，保存正式发表信息及作者顺序，不并入第一／通讯作者代表作列表。
 - `tools/build_site.py`：使用 Python 标准库重新生成全部页面与 BibTeX 文件。
+
+本次核对的 14 篇第一或通讯作者论文均为 JCR Q1。按 JIF 数据年份分组，2022 年为 TIM、AQT，2023 年为 iScience、Nonlinear Dynamics、Control Engineering Practice，2024 年为 Measurement、Fundamental Research，2025 年为另外 7 篇。AQT 取光学学科的 Q1。上述分区统计仅涵盖所列 14 篇，包括 SCI 论文 13 篇及单列的 Fundamental Research 论文 1 篇。
 
 无需安装依赖或运行框架。直接访问已生成的 HTML 即可；BibTeX 复制功能在 localhost 或 HTTPS 下可用。
 
