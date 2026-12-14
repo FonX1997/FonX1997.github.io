@@ -193,10 +193,10 @@ selected = ''.join(publication(selected_by_id[paper_id]) for paper_id in selecte
 home += section('Selected publications','代表性论文',selected, id='selected', extra=link('publications.html',bi('View all →','全部论文 →'),aria_label='View all publications / 全部论文'))
 
 education = '''<ol class="timeline">
-<li><span class="timeline-date">2026 — '''+bi('present','至今')+'''</span><div><h3>'''+bi('Beihang University Hangzhou Innovation Institute','北京航空航天大学杭州创新研究院')+'''</h3><p>'''+bi('Assistant Research Fellow · Postdoctoral Researcher','助理研究员（博士后）')+'''</p></div></li>
-<li><span class="timeline-date">2020 — 2025</span><div><h3>'''+bi('Beihang University','北京航空航天大学')+'''</h3><p>'''+bi('Ph.D. in Electronic Information','电子信息 · 工学博士')+'''</p></div></li>
-<li><span class="timeline-date">2016 — 2020</span><div><h3>'''+bi('Shandong University of Science and Technology','山东科技大学')+'''</h3><p>'''+bi('B.Eng. in Measurement and Control Technology and Instrumentation','测控技术与仪器 · 工学学士')+'</p></div></li></ol>'
-home += section('Education & appointments','教育及工作经历',education)
+<li><span class="timeline-date">2026.01 — '''+bi('present','至今')+'''</span><div><h3>'''+bi('Beihang University Hangzhou Innovation Institute','北京航空航天大学杭州创新研究院')+'''</h3><p>'''+bi('Assistant Research Fellow · Postdoctoral Researcher','助理研究员（博士后）')+'''</p></div></li>
+<li><span class="timeline-date">2020.09 — 2025.11</span><div><h3>'''+bi('Beihang University','北京航空航天大学')+'''</h3><p>'''+bi('Ph.D. in Electronic Information','电子信息 · 工学博士')+'''</p></div></li>
+<li><span class="timeline-date">2016.09 — 2020.07</span><div><h3>'''+bi('Shandong University of Science and Technology','山东科技大学')+'''</h3><p>'''+bi('B.Eng. in Measurement and Control Technology and Instrumentation','测控技术与仪器 · 工学学士')+'</p></div></li></ol>'
+home += section('Education & appointments','教育及工作经历',education,id='education')
 
 honors = '''<ol class="timeline">
 <li><span class="timeline-date">2026.11</span><div><h3>'''+bi('Best Peer Reviewer','最佳审稿人奖')+'''</h3><p>'''+bi('3rd International Symposium on AI and Cybersecurity (IEEE ISAICS 2026)','2026 年 IEEE 第三届人工智能与网络安全国际会议（IEEE ISAICS 2026）')+'''</p></div></li>

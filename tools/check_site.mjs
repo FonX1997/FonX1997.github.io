@@ -8,6 +8,20 @@ const base = 'http://127.0.0.1:8767';
 const output = await fs.mkdtemp(path.join(os.tmpdir(), 'fengli-homepage-qa-'));
 const browser = await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const errors = [];
+async function checkTimeline(page, lang) {
+  const dates = page.locator('#education .timeline-date');
+  assert.deepEqual(await dates.allInnerTexts(), [
+    lang === 'zh' ? '2026.01 — 至今' : '2026.01 — present',
+    '2020.09 — 2025.11',
+    '2016.09 — 2020.07',
+  ]);
+  assert.ok(await dates.evaluateAll(items => items.every(el => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return range.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight)
+      && el.scrollWidth <= el.clientWidth;
+  })), 'Education dates should fit on one line');
+}
 try {
   const context = await browser.newContext({viewport:{width:1440,height:1050}});
   await context.grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
@@ -16,6 +30,7 @@ try {
   page.on('response',response=>{if(response.status()>=400 && response.url().startsWith(base)) errors.push(`${response.status()} ${response.url()}`);});
   await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1);
+  await checkTimeline(page, 'en');
   assert.ok(await page.getByRole('heading',{name:'About me',exact:true}).isVisible());
   assert.match(await page.locator('#about').innerText(), /23 published or accepted SCI-indexed articles.*first author on 11 and corresponding author on 2/);
   assert.match(await page.locator('#about').innerText(), /All 14 first- or corresponding-author articles.*JCR Q1/);
@@ -29,6 +44,7 @@ try {
   await page.getByRole('button',{name:'切换为中文'}).click();
   assert.ok(await page.getByRole('heading',{name:'学术简介',exact:true}).isVisible());
   assert.match(await page.locator('#about').innerText(), /23 篇.*第一作者 11 篇、通讯作者 2 篇.*14 篇第一或通讯作者论文均为 JCR Q1/);
+  await checkTimeline(page, 'zh');
   const metadata = JSON.parse(await fs.readFile(new URL('../data/publications.json',import.meta.url),'utf8'));
   async function checkFullCitations(records) {
     for (const paper of records) {
@@ -135,6 +151,7 @@ try {
       await phone.goto(`${base}/${filename}`,{waitUntil:'networkidle'});
       for(const lang of ['en','zh']){
         await phone.locator(`[data-set-language="${lang}"]`).click();
+        if (filename === 'index.html') await checkTimeline(phone, lang);
         const bounds = await phone.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth}));
         assert.ok(bounds.width<=bounds.viewport,JSON.stringify({filename,lang,...bounds}));
       }

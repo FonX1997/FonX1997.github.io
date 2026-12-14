@@ -196,6 +196,7 @@ dialog::backdrop { background: #12304b66; }
   .portrait-link { width: 148px; }
   .home-directions { column-gap: 23px; font-size: 14px; }
   .timeline li, .service-list > div { grid-template-columns: 124px minmax(0,1fr); gap: 18px; }
+  #education .timeline li { grid-template-columns: 148px minmax(0,1fr); }
 }
 @media (min-width: 881px) and (max-width: 1020px) {
   .institution-brands { width: 36%; }
