@@ -21,5 +21,26 @@
     ],
     "source": "https://api.crossref.org/works/10.1016/j.neucom.2026.135936",
     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0925231226033345"
+  },
+  {
+    "id": "tim-dual-rate-adp",
+    "journal": "IEEE Transactions on Instrumentation and Measurement",
+    "title": "Constrained Dual-Rate Actor–Critic ADP for Real-Time Optical–Thermal Stabilization in SERF Co-Magnetometers",
+    "year": 2026,
+    "doi": "10.1109/tim.2026.3760127",
+    "role": "coauthor",
+    "authorPosition": 4,
+    "accepted": false,
+    "earlyAccess": true,
+    "publishedOnline": "2026-12-04",
+    "includedInSciTotal": true,
+    "authors": [
+      {"given": "Jiahang", "family": "Li"},
+      {"given": "Zhuo", "family": "Wang"},
+      {"given": "Ruigang", "family": "Wang"},
+      {"given": "Feng", "family": "Li"}
+    ],
+    "source": "https://api.crossref.org/works/10.1109/tim.2026.3760127",
+    "url": "https://ieeexplore.ieee.org/document/11826073"
   }
 ]

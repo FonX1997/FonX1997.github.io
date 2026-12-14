@@ -16,9 +16,9 @@ CORRESPONDING_COUNT = sum(p['role'] == 'corresponding' for p in SCI_LEAD)
 Q1_COUNT = sum(p['quartile'] == 'Q1' for p in PAPERS)
 TOP_COUNT = sum(p['top'] for p in PAPERS)
 ESI_COUNT = sum(p['esi'] for p in PAPERS)
-# Includes PIRR-LADRC (corresponding author) and PCRT-AKF (third author), counted on acceptance.
-# PCRT-AKF was published online 2026-12-08; see data/coauthored_publications.json.
-SCI_PAPER_COUNT = 22
+# Includes both coauthored papers recorded in data/coauthored_publications.json.
+# Count each article only once, including during the transition from Early Access to print.
+SCI_PAPER_COUNT = 23
 PUBLICATION_SUMMARY_EN = f'{SCI_PAPER_COUNT} SCI-indexed journal articles published or accepted.'
 PUBLICATION_SUMMARY_ZH = f'已发表及接收 SCI 期刊论文 {SCI_PAPER_COUNT} 篇。'
 seal_data = base64.b64encode((ROOT/'assets/beihang-seal.jpg').read_bytes()).decode('ascii')

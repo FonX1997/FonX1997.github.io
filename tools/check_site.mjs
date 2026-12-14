@@ -17,6 +17,7 @@ try {
   await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1);
   assert.ok(await page.getByRole('heading',{name:'About me',exact:true}).isVisible());
+  assert.match(await page.locator('#about').innerText(), /23 published or accepted SCI-indexed articles.*first author on 11 and corresponding author on 2/);
   assert.match(await page.locator('#about').innerText(), /All 14 first- or corresponding-author articles.*JCR Q1/);
   assert.equal(await page.locator('.publication').count(),5);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
@@ -27,7 +28,7 @@ try {
   await page.screenshot({path:path.join(output,'desktop-home-first-screen.png')});
   await page.getByRole('button',{name:'切换为中文'}).click();
   assert.ok(await page.getByRole('heading',{name:'学术简介',exact:true}).isVisible());
-  assert.match(await page.locator('#about').innerText(), /22 篇.*第一作者 11 篇、通讯作者 2 篇.*14 篇第一或通讯作者论文均为 JCR Q1/);
+  assert.match(await page.locator('#about').innerText(), /23 篇.*第一作者 11 篇、通讯作者 2 篇.*14 篇第一或通讯作者论文均为 JCR Q1/);
   const metadata = JSON.parse(await fs.readFile(new URL('../data/publications.json',import.meta.url),'utf8'));
   async function checkFullCitations(records) {
     for (const paper of records) {
@@ -71,6 +72,8 @@ try {
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
   await checkFullCitations(metadata);
+  assert.match(await page.locator('.page-intro').first().innerText(), /SCI 期刊论文 23 篇/);
+  assert.equal(await page.locator('a[href*="11826073"], a[href*="3760127"]').count(),0);
   assert.match(await page.locator('#paper-nld .journal').innerText(), /Nonlinear Dynamics, 2025, 113\(14\): 18399–18411\. \(JCR Q1, IF 5\.2\)/);
   assert.match(await page.locator('#paper-tim .journal').innerText(), /72, Art\. 9511010, pp\. 1–10/);
   assert.match(await page.locator('#paper-tsmcs .journal').innerText(), /56\(12\): 7769–7786/);
@@ -109,6 +112,7 @@ try {
   await page.getByRole('button',{name:'Read in English'}).click();
   assert.equal(await page.locator('#publication-count').innerText(),'14 papers');
   assert.match(await page.locator('.publication-summary').innerText(), /14 JCR Q1 papers/);
+  assert.match(await page.locator('.page-intro').first().innerText(), /23 SCI-indexed journal articles published or accepted/);
   assert.match(await page.locator('.metric-note').innerText(), /first online publication.*highest quartile/);
   await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.activeElement?.blur();});
   await page.waitForFunction(()=>scrollY===0);
