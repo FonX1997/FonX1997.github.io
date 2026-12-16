@@ -33,12 +33,14 @@ def check(path):
     if len(entries) != len(papers):
         raise ValueError(f"{path.name}: {len(entries)} references for {len(papers)} website records")
     for line, p in zip(entries, papers):
-        ref = line.split(r"\item ", 1)[1].split(r"\mbox{DOI:", 1)[0]
+        ref = line.split(r"\item ", 1)[1].split(r"\mbox{", 1)[0]
         ref = re.sub(r"\\(?:textbf|underline|textsuperscript|textit)|[{}]", "", ref)
         ref = ref.strip().replace("~", " ").replace("--", "-")
         checks = {
             "citation": ref == citation(p),
-            "DOI": r"\href{https://doi.org/%s}{%s}" % (p["doi"], p["doi"]) in line,
+            "DOI": (r"\href{https://doi.org/%s}{%s}" % (p["doi"], p["doi"]) in line
+                    if p.get("doi") else "doi.org/" not in line and "DOI:" not in line),
+            "accepted": any(label in line for label in ("已录用", "已接收", "Accepted for publication")) == p["accepted"],
             "metrics": f"JCR {p['quartile']}, IF {p['impact']:.1f}" in line,
             "CAS": ("Top" in line.split("JCR Q")[-1]) == p["top"],
             "ESI": ("ESI" in line) == p["esi"],

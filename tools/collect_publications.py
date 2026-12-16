@@ -20,12 +20,14 @@ SPECS = [
     ('measurement', 'Measurement', 'Spin-Decoupling Calibration Method for Coil Constants in Optically Pumped Comagnetometers', '10.1016/j.measurement.2025.118819', 'first', ['quantum'], False),
     ('nld', 'Nonlinear Dynamics', 'Heating Temperature Control and Driving Voltage Nonlinear Feedback of LCVR for Stabilizing Laser Power in Atomic Spin Gyroscopes', '10.1007/s11071-025-11122-2', 'first', ['control', 'quantum'], False),
     ('cep', 'Control Engineering Practice', 'Exponential Decay Adaptive Robust Control for Electron Spin Magnetization in Atomic Spin Gyroscopes', '10.1016/j.conengprac.2025.106405', 'first', ['control', 'quantum'], False),
+    ('cep-mpc', 'Control Engineering Practice', 'Thermal-Field Model Predictive Control with Physics-Informed Soft Sensing for Splitting-Ratio Stabilization in Prism Optics', None, 'corresponding', ['control', 'learning'], False),
     ('iscience', 'iScience', 'In Situ Real-Time Measurement for Electron Spin Polarization in Atomic Spin Gyroscopes', '10.1016/j.isci.2025.111757', 'first', ['quantum'], False),
     ('ijss', 'International Journal of Systems Science', 'PI-FAS-CLO: Physics-Informed Fully Actuated System-Coordinate Learning Observer', '10.1080/00207721.2026.2756564', 'first', ['learning', 'control'], False),
     ('aqt', 'Advanced Quantum Technologies', 'Effects of Stochastic Magnetic Noise on the SERF Co-Magnetometer', '10.1002/qute.202400040', 'first', ['quantum'], False),
     ('mst', 'Measurement Science and Technology', 'Physics-Informed Neural-Network Calibration of Pump–Probe Nonorthogonality in SERF Co-Magnetometers', '10.1088/1361-6501/ae9330', 'corresponding', ['learning', 'quantum'], False),
 ]
 AUTHOR_OVERRIDES = {
+    'cep-mpc': [('Jiahang', 'Li'), ('Zhuo', 'Wang'), ('Feng', 'Li'), ('Ruigang', 'Wang'), ('Haoying', 'Pang')],
     'isa': [('Jiaxin', 'Liu'), ('Zhuo', 'Wang'), ('Feng', 'Li'), ('Qi', 'Zheng'), ('Xusheng', 'Lei')],
     'scis': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Fei-Yue', 'Wang'), ('Ruigang', 'Wang'), ('Yonglin', 'Tian'), ('Haoying', 'Pang'), ('Jiahang', 'Li'), ('Qinglai', 'Wei'), ('Derong', 'Liu')],
     'fr': [('Feng', 'Li'), ('Zhuo', 'Wang'), ('Haoying', 'Pang'), ('Jiahang', 'Li'), ('Xinxiu', 'Zhou'), ('Xusheng', 'Lei'), ('Ruigang', 'Wang'), ('Wei', 'Quan')],
@@ -52,10 +54,12 @@ def norm(text):
 
 def collect(spec):
     key, journal, title, doi, role, tags, selected = spec
-    line = next(x for x in lines if '\\item ' in x and f'\\textit{{{journal}}}, ' in x)
+    # Different articles in the same journal can have different metrics and status.
+    line, = (x for x in lines if '\\item ' in x and f'\\textit{{{journal}}}, ' in x
+             and norm(title) in norm(x))
     year = int(re.search(r'\\textit\{[^}]+\}, (\d{4})', line)[1])
     paper = dict(id=key, journal=journal, title=title, year=year, doi=doi, role=role,
-                 tags=tags, selected=selected, accepted='已接收' in line,
+                 tags=tags, selected=selected, accepted='已录用' in line or '已接收' in line,
                  impact=float(re.search(r'IF ([\d.]+)', line)[1]),
                  quartile=re.search(r'JCR (Q[1-4])', line)[1],
                  top='一区Top' in line or '一区 Top' in line, esi='ESI高被引' in line)

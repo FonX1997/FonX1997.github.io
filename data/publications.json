@@ -549,6 +549,46 @@
     "url": "https://doi.org/10.1016/j.conengprac.2025.106405"
   },
   {
+    "id": "cep-mpc",
+    "journal": "Control Engineering Practice",
+    "title": "Thermal-Field Model Predictive Control with Physics-Informed Soft Sensing for Splitting-Ratio Stabilization in Prism Optics",
+    "year": 2026,
+    "doi": null,
+    "role": "corresponding",
+    "tags": [
+      "control",
+      "learning"
+    ],
+    "selected": false,
+    "accepted": true,
+    "impact": 5.3,
+    "quartile": "Q1",
+    "top": false,
+    "esi": false,
+    "authors": [
+      {
+        "given": "Jiahang",
+        "family": "Li"
+      },
+      {
+        "given": "Zhuo",
+        "family": "Wang"
+      },
+      {
+        "given": "Feng",
+        "family": "Li"
+      },
+      {
+        "given": "Ruigang",
+        "family": "Wang"
+      },
+      {
+        "given": "Haoying",
+        "family": "Pang"
+      }
+    ]
+  },
+  {
     "id": "iscience",
     "journal": "iScience",
     "title": "In Situ Real-Time Measurement for Electron Spin Polarization in Atomic Spin Gyroscopes",
