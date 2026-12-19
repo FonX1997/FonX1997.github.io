@@ -48,3 +48,5 @@ Neurocomputing 的 PCRT-AKF 已于 2026 年 12 月 8 日在线发表，DOI 为 [
 [IEEE TIM 合著论文](https://ieeexplore.ieee.org/document/11826073)于 2026 年 12 月 4 日在线发表（Early Access），李峰为第四作者。[DOI](https://doi.org/10.1109/TIM.2026.3760127) 与作者顺序已核对 IEEE Xplore 和 Crossref。本篇仅计入 SCI 总数，累计 23 篇。第一或通讯作者论文列表仍为 14 篇。正式分配卷期时沿用此记录。
 
 2026 年 12 月，Control Engineering Practice 录用棱镜分光比稳定控制论文（记录 `cep-mpc`），李峰为第三署名、通讯作者。该文暂按录用时的 [2025 JCR 指标](https://www.iit.comillas.edu/publicacion/info_revista/en/61/Control_Engineering_Practice) 标注 Q1、IF 5.3。上线后更新该记录，不重复计数。累计发表及录用 SCI 论文 24 篇，其中第一作者 11 篇、通讯作者 3 篇。另列 Fundamental Research 第一作者论文 1 篇。
+
+[Measurement Science and Technology 合著论文](https://iopscience.iop.org/article/10.1088/1361-6501/aecebe)的录用稿于 2026 年 12 月 15 日上线。李峰为第四作者，此文仅计入 SCI 总数。累计发表及录用 SCI 论文 25 篇，其中第一作者 11 篇、通讯作者 3 篇。另列 Fundamental Research 第一作者论文 1 篇，第一或通讯作者论文列表仍为 15 篇。正式版本上线后沿用 `mst-saddle-heater` 记录，不重复计数。

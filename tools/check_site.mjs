@@ -32,7 +32,7 @@ try {
   assert.equal(await page.locator('h1').count(),1);
   await checkTimeline(page, 'en');
   assert.ok(await page.getByRole('heading',{name:'About me',exact:true}).isVisible());
-  assert.match(await page.locator('#about').innerText(), /24 published or accepted SCI-indexed articles.*first author on 11 and corresponding author on 3/);
+  assert.match(await page.locator('#about').innerText(), /25 published or accepted SCI-indexed articles.*first author on 11 and corresponding author on 3/);
   assert.match(await page.locator('#about').innerText(), /All 15 first- or corresponding-author articles.*JCR Q1/);
   assert.equal(await page.locator('.publication').count(),5);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
@@ -43,7 +43,7 @@ try {
   await page.screenshot({path:path.join(output,'desktop-home-first-screen.png')});
   await page.getByRole('button',{name:'切换为中文'}).click();
   assert.ok(await page.getByRole('heading',{name:'学术简介',exact:true}).isVisible());
-  assert.match(await page.locator('#about').innerText(), /24 篇.*第一作者 11 篇、通讯作者 3 篇.*15 篇第一或通讯作者论文均为 JCR Q1/);
+  assert.match(await page.locator('#about').innerText(), /25 篇.*第一作者 11 篇、通讯作者 3 篇.*15 篇第一或通讯作者论文均为 JCR Q1/);
   await checkTimeline(page, 'zh');
   const metadata = JSON.parse(await fs.readFile(new URL('../data/publications.json',import.meta.url),'utf8'));
   async function checkFullCitations(records) {
@@ -88,13 +88,18 @@ try {
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
   await checkFullCitations(metadata);
+  const coauthors = JSON.parse(await fs.readFile(new URL('../data/coauthored_publications.json',import.meta.url),'utf8'));
+  for (const paper of coauthors) {
+    assert.ok(!metadata.some(p => p.doi === paper.doi), paper.id + ' should only count toward the SCI total');
+    assert.equal(await page.locator('#paper-' + paper.id).count(),0);
+  }
   const mpc = page.locator('#paper-cep-mpc');
   assert.match(await mpc.locator('.authors').innerText(), /Jiahang Li, Zhuo Wang, Feng Li\*, Ruigang Wang, Haoying Pang/);
   assert.equal(await mpc.locator('.role').innerText(), '通讯作者');
   assert.equal(await mpc.locator('.badge.accepted').innerText(), '已录用');
   assert.match(await mpc.locator('.journal').innerText(), /2026\. \(JCR Q1, IF 5\.3\)/);
   assert.match(await page.locator('#paper-cep .journal').innerText(), /2025, 163: 106405\. \(JCR Q1, IF 5\.4\)/);
-  assert.match(await page.locator('.page-intro').first().innerText(), /SCI 期刊论文 24 篇/);
+  assert.match(await page.locator('.page-intro').first().innerText(), /SCI 期刊论文 25 篇/);
   assert.equal(await page.locator('a[href*="11826073"], a[href*="3760127"]').count(),0);
   assert.match(await page.locator('#paper-nld .journal').innerText(), /Nonlinear Dynamics, 2025, 113\(14\): 18399–18411\. \(JCR Q1, IF 5\.2\)/);
   assert.match(await page.locator('#paper-tim .journal').innerText(), /72, Art\. 9511010, pp\. 1–10/);
@@ -139,7 +144,7 @@ try {
   assert.equal(await mpc.locator('.role').innerText(), 'Corresponding author');
   assert.equal(await page.locator('#publication-count').innerText(),'15 papers');
   assert.match(await page.locator('.publication-summary').innerText(), /15 JCR Q1 papers/);
-  assert.match(await page.locator('.page-intro').first().innerText(), /24 SCI-indexed journal articles published or accepted/);
+  assert.match(await page.locator('.page-intro').first().innerText(), /25 SCI-indexed journal articles published or accepted/);
   assert.match(await page.locator('.metric-note').innerText(), /first online publication.*highest quartile/);
   await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.activeElement?.blur();});
   await page.waitForFunction(()=>scrollY===0);

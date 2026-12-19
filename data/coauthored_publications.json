@@ -42,5 +42,31 @@
     ],
     "source": "https://api.crossref.org/works/10.1109/tim.2026.3760127",
     "url": "https://ieeexplore.ieee.org/document/11826073"
+  },
+  {
+    "id": "mst-saddle-heater",
+    "journal": "Measurement Science and Technology",
+    "title": "Design of a saddle-shaped electric heater with improved magnetic field uniformity and reduced coil constant for atomic spin sensors",
+    "year": 2026,
+    "doi": "10.1088/1361-6501/aecebe",
+    "role": "coauthor",
+    "authorPosition": 4,
+    "accepted": true,
+    "version": "Accepted Manuscript",
+    "publishedOnline": "2026-12-15",
+    "includedInSciTotal": true,
+    "authors": [
+      {"given": "Jiahang", "family": "Li"},
+      {"given": "Zhuo", "family": "Wang"},
+      {"given": "Zhihong", "family": "Wu"},
+      {"given": "Feng", "family": "Li"},
+      {"given": "Ruigang", "family": "Wang"},
+      {"given": "Sixun", "family": "Liu"},
+      {"given": "Xusheng", "family": "Lei"},
+      {"given": "Wei", "family": "Quan"},
+      {"given": "Haoying", "family": "Pang"}
+    ],
+    "source": "https://api.crossref.org/works/10.1088/1361-6501/aecebe",
+    "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aecebe"
   }
 ]
