@@ -18,7 +18,7 @@ TOP_COUNT = sum(p['top'] for p in PAPERS)
 ESI_COUNT = sum(p['esi'] for p in PAPERS)
 # Includes the coauthored papers recorded in data/coauthored_publications.json.
 # Count each article only once, including during the transition from Early Access to print.
-SCI_PAPER_COUNT = 25
+SCI_PAPER_COUNT = 26
 PUBLICATION_SUMMARY_EN = f'{SCI_PAPER_COUNT} SCI-indexed journal articles published or accepted.'
 PUBLICATION_SUMMARY_ZH = f'已发表及接收 SCI 期刊论文 {SCI_PAPER_COUNT} 篇。'
 seal_data = base64.b64encode((ROOT/'assets/beihang-seal.jpg').read_bytes()).decode('ascii')

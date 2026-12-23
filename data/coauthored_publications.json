@@ -68,5 +68,27 @@
     ],
     "source": "https://api.crossref.org/works/10.1088/1361-6501/aecebe",
     "url": "https://iopscience.iop.org/article/10.1088/1361-6501/aecebe"
+  },
+  {
+    "id": "scis-quantum-spin-decoupling",
+    "journal": "Science China Information Sciences",
+    "title": "Fully actuated system approach for quantum spin dynamics: modeling and decoupling control",
+    "year": 2026,
+    "doi": "10.1007/s11432-026-4965-x",
+    "role": "coauthor",
+    "authorPosition": 4,
+    "accepted": false,
+    "includedInSciTotal": true,
+    "authors": [
+      {"given": "Zhuo", "family": "Wang"},
+      {"given": "Jiahang", "family": "Li"},
+      {"given": "Ruigang", "family": "Wang"},
+      {"given": "Feng", "family": "Li"},
+      {"given": "Shan", "family": "Xue"},
+      {"given": "Yong", "family": "Xu"},
+      {"given": "Qinglai", "family": "Wei"}
+    ],
+    "source": "https://files.sciengine.com/pdfs/1674-733X/614E620A6F6F45839176AEBA3BDE0286-mark.pdf#page=1",
+    "url": "https://www.sciengine.com/SCIS/doi/10.1007/s11432-026-4965-x"
   }
 ]
