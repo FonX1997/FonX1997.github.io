@@ -14,7 +14,9 @@ async function checkProjects(page, lang) {
   assert.equal(await page.locator('#projects + #selected').count(), 1);
   const entries = projects.locator('.project');
   assert.equal(await entries.count(), 4);
-  assert.match(await entries.nth(0).innerText(), /62603043/);
+  const nsfc = await entries.first().innerText();
+  assert.match(nsfc, lang === 'zh' ? /资助经费 30 万元/ : /CNY 300,000/);
+  assert.doesNotMatch(nsfc, /项目编号|Grant No\.|\b\d{8}\b/i);
   assert.match(await entries.nth(1).innerText(), lang === 'zh' ? /杭州市软科学/ : /Hangzhou Soft Science/);
 }
 async function checkTimeline(page, lang) {

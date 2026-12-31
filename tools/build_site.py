@@ -190,8 +190,8 @@ home += section('Research areas','研究方向',home_directions,id='research-are
 
 projects = [
 ('NSFC Young Scientists Fund (Category C)','国家自然科学基金青年科学基金项目（C 类）','Principal Investigator','主持',
- 'Physics-Constrained Deep-Learning Compensation of Multiphysics Coupled Disturbances in Atomic Spin Inertial Measurement. Grant No. 62603043; CNY 300,000.',
- '基于物理约束深度学习的原子自旋惯性测量多物理场耦合扰动补偿研究。项目编号 62603043，资助经费 30 万元。'),
+ 'Physics-Constrained Deep-Learning Compensation of Multiphysics Coupled Disturbances in Atomic Spin Inertial Measurement. CNY 300,000.',
+ '基于物理约束深度学习的原子自旋惯性测量多物理场耦合扰动补偿研究。资助经费 30 万元。'),
 ('2026 Hangzhou Soft Science Research Program','2026 年度杭州市软科学研究项目','Principal Investigator · General Project','主持 · 一般项目',
  'Research on Innovation Mechanisms for AI Application Scenarios in Hangzhou.', '面向“人工智能+”的杭州场景应用创新机制研究。'),
 ('STI 2030 Major Project: Quantum Communication and Quantum Computing','科技创新 2030“量子通信与量子计算机”重大项目','Participant · Prototype lead','参与 · 样机负责人',
