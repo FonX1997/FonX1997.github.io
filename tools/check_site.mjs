@@ -8,6 +8,15 @@ const base = 'http://127.0.0.1:8767';
 const output = await fs.mkdtemp(path.join(os.tmpdir(), 'fengli-homepage-qa-'));
 const browser = await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
 const errors = [];
+async function checkProjects(page, lang) {
+  const projects = page.locator('#research-areas + #projects');
+  assert.equal(await projects.locator('h2').innerText(), lang === 'zh' ? '科研项目' : 'Research projects');
+  assert.equal(await page.locator('#projects + #selected').count(), 1);
+  const entries = projects.locator('.project');
+  assert.equal(await entries.count(), 4);
+  assert.match(await entries.nth(0).innerText(), /62603043/);
+  assert.match(await entries.nth(1).innerText(), lang === 'zh' ? /杭州市软科学/ : /Hangzhou Soft Science/);
+}
 async function checkTimeline(page, lang) {
   const dates = page.locator('#education .timeline-date');
   assert.deepEqual(await dates.allInnerTexts(), [
@@ -31,6 +40,7 @@ try {
   await page.goto(base,{waitUntil:'networkidle'});
   assert.equal(await page.locator('h1').count(),1);
   await checkTimeline(page, 'en');
+  await checkProjects(page, 'en');
   assert.ok(await page.getByRole('heading',{name:'About me',exact:true}).isVisible());
   assert.match(await page.locator('#about').innerText(), /26 published or accepted SCI-indexed articles.*first author on 11 and corresponding author on 3/);
   assert.match(await page.locator('#about').innerText(), /All 15 first- or corresponding-author articles.*JCR Q1/);
@@ -45,6 +55,7 @@ try {
   assert.ok(await page.getByRole('heading',{name:'学术简介',exact:true}).isVisible());
   assert.match(await page.locator('#about').innerText(), /26 篇.*第一作者 11 篇、通讯作者 3 篇.*15 篇第一或通讯作者论文均为 JCR Q1/);
   await checkTimeline(page, 'zh');
+  await checkProjects(page, 'zh');
   const metadata = JSON.parse(await fs.readFile(new URL('../data/publications.json',import.meta.url),'utf8'));
   async function checkFullCitations(records) {
     for (const paper of records) {
@@ -76,11 +87,10 @@ try {
   await page.waitForFunction(()=>document.querySelector('[data-nav="home"]').getAttribute('aria-current')==='page');
   await page.locator('[data-nav="research"]').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'zh');
-  assert.equal(await page.locator('.project').count(),4);
+  assert.equal(await page.locator('#projects, .project').count(),0);
+  assert.equal(await page.locator('.research-direction').count(),3);
   assert.equal(await page.locator('a[href*="github.com/FonX1997"]').count(),0);
   assert.equal(await page.locator('.cv-links, a[href*="assets/cv/"]').count(),0);
-  assert.ok((await page.locator('.project').nth(0).innerText()).includes('62603043'));
-  assert.ok((await page.locator('.project').nth(1).innerText()).includes('杭州市软科学'));
   await page.screenshot({path:path.join(output,'desktop-research-zh.png'),fullPage:true});
   await page.locator('[data-nav="publications"]').click();
   assert.equal(await page.locator('#publication-list .publication').count(),15);
@@ -167,7 +177,10 @@ try {
       await phone.goto(`${base}/${filename}`,{waitUntil:'networkidle'});
       for(const lang of ['en','zh']){
         await phone.locator(`[data-set-language="${lang}"]`).click();
-        if (filename === 'index.html') await checkTimeline(phone, lang);
+        if (filename === 'index.html') {
+          await checkTimeline(phone, lang);
+          await checkProjects(phone, lang);
+        }
         const bounds = await phone.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth}));
         assert.ok(bounds.width<=bounds.viewport,JSON.stringify({filename,lang,...bounds}));
       }

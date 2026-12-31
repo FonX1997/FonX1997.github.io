@@ -19,10 +19,10 @@
 
 ## 页面与内容
 
-- `index.html`：个人简介、研究方向列表、代表作、教育经历、学术服务。
+- `index.html`：个人简介、研究方向列表、科研项目、代表作、教育经历、学术服务。
 - 首页五篇代表作依次为 SCIS、IEEE TSMCS、IEEE TFS、IEEE TIM、Applied Soft Computing，展示顺序在 `tools/build_site.py` 的 `selected_order` 中维护。
 - 首页论文及 ISA 论文的标题链接到出版社官方文章页，已分配 DOI 的论文下方独立显示可点击的 DOI；官方文章地址在 `tools/collect_publications.py` 的 `PUBLISHER_URL_OVERRIDES` 中维护。
-- `research.html`：研究方向与科研项目。
+- `research.html`：研究方向详述及相关论文。
 - `publications.html`：15 篇第一／通讯作者论文，支持检索、年份筛选、BibTeX 复制与下载。
 - 网站不提供个人简历 PDF 下载；原始中英文简历保留在本地，作为资料参考。
 - `data/publications.json`：论文信息，分区和 IF 使用论文首次在线发表时已发布的最新 JCR，尚未上线时暂按录用时的 JCR 列示。按 JIF 取各学科最高分区，与中文版简历保持一致。公开 DOI 的作者及卷页元数据已通过 Crossref 核对，SCIS 按期刊官网记录。

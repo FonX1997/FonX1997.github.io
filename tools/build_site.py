@@ -187,6 +187,22 @@ about = bi(f'<p>{INTRO_EN}</p><p>{FOCUS_EN}</p><p>{ABOUT_PUBLICATION_SUMMARY_EN}
 home = section('About me','学术简介',about,id='about',level=1)
 home_directions = '<ul class="home-directions">'+''.join('<li>'+bi(en,zh)+'</li>' for en,zh in [('AI & intelligent control','人工智能与智能控制'),('Atomic spin inertial sensing','原子自旋惯性测量'),('Quantum precision measurement','量子精密测量')])+'</ul>'
 home += section('Research areas','研究方向',home_directions,id='research-areas')
+
+projects = [
+('NSFC Young Scientists Fund (Category C)','国家自然科学基金青年科学基金项目（C 类）','Principal Investigator','主持',
+ 'Physics-Constrained Deep-Learning Compensation of Multiphysics Coupled Disturbances in Atomic Spin Inertial Measurement. Grant No. 62603043; CNY 300,000.',
+ '基于物理约束深度学习的原子自旋惯性测量多物理场耦合扰动补偿研究。项目编号 62603043，资助经费 30 万元。'),
+('2026 Hangzhou Soft Science Research Program','2026 年度杭州市软科学研究项目','Principal Investigator · General Project','主持 · 一般项目',
+ 'Research on Innovation Mechanisms for AI Application Scenarios in Hangzhou.', '面向“人工智能+”的杭州场景应用创新机制研究。'),
+('STI 2030 Major Project: Quantum Communication and Quantum Computing','科技创新 2030“量子通信与量子计算机”重大项目','Participant · Prototype lead','参与 · 样机负责人',
+ 'Ultrahigh-sensitivity atomic spin inertial measurement and high-precision atomic gyroscope prototypes; system identification and closed-loop electron-spin control under multiphysics disturbances.',
+ '超高灵敏原子自旋惯性测量装置与高精度原子陀螺仪原理验证样机；承担系统辨识、多物理场扰动下电子自旋闭环控制及指标攻关。'),
+('National Key R&D Program of China','国家重点研发计划','Participant · Prototype lead','参与 · 样机负责人',
+ 'High-precision atomic spin gyroscope technology; active magnetic compensation, vapor-cell temperature control, automated testing, and embedded electronics.',
+ '高精度原子自旋陀螺仪技术；承担主动磁场补偿、气室温度控制、自动化测试软件、嵌入式电路及指标攻关。')]
+project_html = ''.join('<article class="project"><p class="role">'+bi(role_en,role_zh)+'</p><h3>'+bi(en,zh)+'</h3><p>'+bi(desc_en,desc_zh)+'</p></article>' for en,zh,role_en,role_zh,desc_en,desc_zh in projects)
+home += section('Research projects','科研项目',project_html,id='projects')
+
 selected_order = ('scis', 'tsmcs', 'tfs', 'tim', 'asc')
 selected_by_id = {p['id']: p for p in PAPERS if p['selected']}
 selected = ''.join(publication(selected_by_id[paper_id]) for paper_id in selected_order)
@@ -243,20 +259,6 @@ directions = [
 for number,en,zh,desc_en,desc_zh,keywords,ids in directions:
     related = ''.join('<li>'+link('publications.html#paper-'+p['id'],esc(p['title']))+'</li>' for id in ids for p in PAPERS if p['id']==id)
     research += f'<section class="research-direction"><span class="direction-number" aria-hidden="true">{number}</span><div><h2>{bi(en,zh)}</h2><p>{bi(desc_en,desc_zh)}</p><div class="research-keywords">'+''.join('<span>'+esc(k)+'</span>' for k in keywords)+'</div><p class="related-label">'+bi('Related work','相关论文')+'</p><ul class="related-work">'+related+'</ul></div></section>'
-projects = [
-('NSFC Young Scientists Fund (Category C)','国家自然科学基金青年科学基金项目（C 类）','Principal Investigator','主持',
- 'Physics-Constrained Deep-Learning Compensation of Multiphysics Coupled Disturbances in Atomic Spin Inertial Measurement. Grant No. 62603043; CNY 300,000.',
- '基于物理约束深度学习的原子自旋惯性测量多物理场耦合扰动补偿研究。项目编号 62603043，资助经费 30 万元。'),
-('2026 Hangzhou Soft Science Research Program','2026 年度杭州市软科学研究项目','Principal Investigator · General Project','主持 · 一般项目',
- 'Research on Innovation Mechanisms for AI Application Scenarios in Hangzhou.', '面向“人工智能+”的杭州场景应用创新机制研究。'),
-('STI 2030 Major Project: Quantum Communication and Quantum Computing','科技创新 2030“量子通信与量子计算机”重大项目','Participant · Prototype lead','参与 · 样机负责人',
- 'Ultrahigh-sensitivity atomic spin inertial measurement and high-precision atomic gyroscope prototypes; system identification and closed-loop electron-spin control under multiphysics disturbances.',
- '超高灵敏原子自旋惯性测量装置与高精度原子陀螺仪原理验证样机；承担系统辨识、多物理场扰动下电子自旋闭环控制及指标攻关。'),
-('National Key R&D Program of China','国家重点研发计划','Participant · Prototype lead','参与 · 样机负责人',
- 'High-precision atomic spin gyroscope technology; active magnetic compensation, vapor-cell temperature control, automated testing, and embedded electronics.',
- '高精度原子自旋陀螺仪技术；承担主动磁场补偿、气室温度控制、自动化测试软件、嵌入式电路及指标攻关。')]
-project_html = ''.join('<article class="project"><p class="role">'+bi(role_en,role_zh)+'</p><h3>'+bi(en,zh)+'</h3><p>'+bi(desc_en,desc_zh)+'</p></article>' for en,zh,role_en,role_zh,desc_en,desc_zh in projects)
-research += section('Research projects','科研项目',project_html,id='projects')
 (ROOT/'research.html').write_text(shell('research',research))
 
 pubpage = '<h1>'+bi('Research publications','主要论著')+'</h1>'
